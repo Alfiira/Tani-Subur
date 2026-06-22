@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PupukTani - Stok Pupuk</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="folder/logo.jpeg" alt="Logo PupukTani" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #556B2F;">
+            <span>PupukTani</span>
+        </div>
+        <div class="nav-user">
+            <span id="userName">Admin User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <ul class="menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li class="active"><a href="stok-pupuk.html">Stok Pupuk</a></li>
+                <li><a href="distribusi.html">Distribusi</a></li>
+                <li><a href="pemesanan.html">Pemesanan</a></li>
+                <li><a href="laporan.html">Laporan</a></li>
+                <li><a href="help.html">Bantuan</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <h1>Manajemen Stok Pupuk</h1>
+            <p class="breadcrumb">Home / Stok Pupuk</p>
+            
+            <div class="action-bar">
+                <button class="btn-primary" onclick="openAddStockModal()">+ Tambah Stok</button>
+                <input type="text" id="searchStock" placeholder="🔍 Cari pupuk..." class="search-input">
+            </div>
+            
+            <!-- Stock Cards -->
+            <div class="stock-grid">
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h3>Urea</h3>
+                        <span class="stock-status stock-high">Stok Aman</span>
+                    </div>
+                    <div class="stock-body">
+                        <p class="stock-amount">5,200 Kg</p>
+                        <div class="stock-info">
+                            <p>📍 Gudang A</p>
+                            <p>📅 Update: 20/06/2026</p>
+                            <p>💰 Rp 2,500/Kg</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 86%"></div>
+                        </div>
+                        <p class="stock-capacity">86% dari kapasitas</p>
+                    </div>
+                    <div class="stock-actions">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-detail">Detail</button>
+                    </div>
+                </div>
+                
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h3>NPK</h3>
+                        <span class="stock-status stock-medium">Stok Sedang</span>
+                    </div>
+                    <div class="stock-body">
+                        <p class="stock-amount">3,800 Kg</p>
+                        <div class="stock-info">
+                            <p>📍 Gudang B</p>
+                            <p>📅 Update: 20/06/2026</p>
+                            <p>💰 Rp 3,200/Kg</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 63%"></div>
+                        </div>
+                        <p class="stock-capacity">63% dari kapasitas</p>
+                    </div>
+                    <div class="stock-actions">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-detail">Detail</button>
+                    </div>
+                </div>
+                
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h3>TSP</h3>
+                        <span class="stock-status stock-low">Stok Rendah</span>
+                    </div>
+                    <div class="stock-body">
+                        <p class="stock-amount">1,200 Kg</p>
+                        <div class="stock-info">
+                            <p>📍 Gudang A</p>
+                            <p>📅 Update: 19/06/2026</p>
+                            <p>💰 Rp 2,800/Kg</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-low" style="width: 24%"></div>
+                        </div>
+                        <p class="stock-capacity">24% dari kapasitas</p>
+                    </div>
+                    <div class="stock-actions">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-detail">Detail</button>
+                    </div>
+                </div>
+                
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h3>KCL</h3>
+                        <span class="stock-status stock-high">Stok Aman</span>
+                    </div>
+                    <div class="stock-body">
+                        <p class="stock-amount">4,120 Kg</p>
+                        <div class="stock-info">
+                            <p>📍 Gudang B</p>
+                            <p>📅 Update: 20/06/2026</p>
+                            <p>💰 Rp 2,700/Kg</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%"></div>
+                        </div>
+                        <p class="stock-capacity">82% dari kapasitas</p>
+                    </div>
+                    <div class="stock-actions">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-detail">Detail</button>
+                    </div>
+                </div>
+                
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h3>Organik</h3>
+                        <span class="stock-status stock-medium">Stok Sedang</span>
+                    </div>
+                    <div class="stock-body">
+                        <p class="stock-amount">2,100 Kg</p>
+                        <div class="stock-info">
+                            <p>📍 Gudang C</p>
+                            <p>📅 Update: 19/06/2026</p>
+                            <p>💰 Rp 1,500/Kg</p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 52%"></div>
+                        </div>
+                        <p class="stock-capacity">52% dari kapasitas</p>
+                    </div>
+                    <div class="stock-actions">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-detail">Detail</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah Stok -->
+    <div id="addStockModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddStockModal()">&times;</span>
+            <h2>Tambah Stok Pupuk</h2>
+            <form id="addStockForm">
+                <div class="form-group">
+                    <label for="pupukType">Jenis Pupuk *</label>
+                    <select id="pupukType" required>
+                        <option value="">Pilih jenis pupuk</option>
+                        <option value="urea">Urea</option>
+                        <option value="npk">NPK</option>
+                        <option value="tsp">TSP</option>
+                        <option value="kcl">KCL</option>
+                        <option value="organik">Organik</option>
+                    </select>
+                    <span class="error-message" id="pupukTypeError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stockAmount">Jumlah (Kg) *</label>
+                    <input type="number" id="stockAmount" placeholder="Masukkan jumlah" required>
+                    <span class="error-message" id="stockAmountError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stockLocation">Lokasi Gudang *</label>
+                    <select id="stockLocation" required>
+                        <option value="">Pilih gudang</option>
+                        <option value="a">Gudang A</option>
+                        <option value="b">Gudang B</option>
+                        <option value="c">Gudang C</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stockPrice">Harga per Kg (Rp) *</label>
+                    <input type="number" id="stockPrice" placeholder="Masukkan harga" required>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddStockModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="stok-pupuk.js"></script>
+</body>
+</html>

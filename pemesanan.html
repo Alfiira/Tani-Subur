@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PupukTani - Pemesanan</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="folder/logo.jpeg" alt="Logo PupukTani" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #556B2F;">
+            <span>PupukTani</span>
+        </div>
+        <div class="nav-user">
+            <span id="userName">Petani User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <ul class="menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="stok-pupuk.html">Stok Pupuk</a></li>
+                <li><a href="distribusi.html">Distribusi</a></li>
+                <li class="active"><a href="pemesanan.html">Pemesanan</a></li>
+                <li><a href="laporan.html">Laporan</a></li>
+                <li><a href="help.html">Bantuan</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <h1>Pemesanan Pupuk</h1>
+            <p class="breadcrumb">Home / Pemesanan</p>
+            
+            <div class="order-section">
+                <h2>Katalog Pupuk Tersedia</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image-text">UREA</div>
+                        <h3>Pupuk Urea</h3>
+                        <p class="product-price">Rp 2,500 / Kg</p>
+                        <p class="product-stock">Stok: 5,200 Kg</p>
+                        <p class="product-desc">Pupuk nitrogen untuk pertumbuhan daun</p>
+                        <button class="btn-primary" onclick="openOrderModal('Urea', 2500)">Pesan Sekarang</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-text">NPK</div>
+                        <h3>Pupuk NPK</h3>
+                        <p class="product-price">Rp 3,200 / Kg</p>
+                        <p class="product-stock">Stok: 3,800 Kg</p>
+                        <p class="product-desc">Pupuk lengkap dengan nutrisi seimbang</p>
+                        <button class="btn-primary" onclick="openOrderModal('NPK', 3200)">Pesan Sekarang</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-text">TSP</div>
+                        <h3>Pupuk TSP</h3>
+                        <p class="product-price">Rp 2,800 / Kg</p>
+                        <p class="product-stock stock-warning">Stok: 1,200 Kg</p>
+                        <p class="product-desc">Pupuk fosfor untuk pertumbuhan akar</p>
+                        <button class="btn-primary" onclick="openOrderModal('TSP', 2800)">Pesan Sekarang</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-text">KCL</div>
+                        <h3>Pupuk KCL</h3>
+                        <p class="product-price">Rp 2,700 / Kg</p>
+                        <p class="product-stock">Stok: 4,120 Kg</p>
+                        <p class="product-desc">Pupuk kalium untuk kualitas hasil panen</p>
+                        <button class="btn-primary" onclick="openOrderModal('KCL', 2700)">Pesan Sekarang</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-text">ORGANIK</div>
+                        <h3>Pupuk Organik</h3>
+                        <p class="product-price">Rp 1,500 / Kg</p>
+                        <p class="product-stock">Stok: 2,100 Kg</p>
+                        <p class="product-desc">Pupuk alami ramah lingkungan</p>
+                        <button class="btn-primary" onclick="openOrderModal('Organik', 1500)">Pesan Sekarang</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-history">
+                <h2>Riwayat Pemesanan Saya</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pesanan</th>
+                                <th>Tanggal</th>
+                                <th>Jenis Pupuk</th>
+                                <th>Jumlah</th>
+                                <th>Total Harga</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-101</td>
+                                <td>20/06/2026</td>
+                                <td>Urea</td>
+                                <td>50 Kg</td>
+                                <td>Rp 125,000</td>
+                                <td><span class="badge badge-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-089</td>
+                                <td>15/06/2026</td>
+                                <td>NPK</td>
+                                <td>75 Kg</td>
+                                <td>Rp 240,000</td>
+                                <td><span class="badge badge-success">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-067</td>
+                                <td>10/06/2026</td>
+                                <td>Organik</td>
+                                <td>100 Kg</td>
+                                <td>Rp 150,000</td>
+                                <td><span class="badge badge-success">Selesai</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Pemesanan -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Buat Pesanan</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="orderPupukType">Jenis Pupuk *</label>
+                    <input type="text" id="orderPupukType" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderPrice">Harga per Kg *</label>
+                    <input type="text" id="orderPrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderAmount">Jumlah (Kg) *</label>
+                    <input type="number" id="orderAmount" min="1" placeholder="Masukkan jumlah" required>
+                    <span class="error-message" id="orderAmountError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderTotal">Total Harga</label>
+                    <input type="text" id="orderTotal" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderAddress">Alamat Pengiriman *</label>
+                    <textarea id="orderAddress" placeholder="Masukkan alamat lengkap" required></textarea>
+                    <span class="error-message" id="orderAddressError"></span>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeOrderModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Buat Pesanan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="pemesanan.js"></script>
+</body>
+</html>

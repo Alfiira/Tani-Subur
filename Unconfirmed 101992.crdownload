@@ -1,0 +1,90 @@
+// Check authentication
+function checkAuth() {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+    document.getElementById('userName').textContent = currentUser === 'admin' ? 'Admin User' : 'Petani User';
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+checkAuth();
+
+// Modal functions
+function openDistributionModal() {
+    document.getElementById('distributionModal').style.display = 'block';
+}
+
+function closeDistributionModal() {
+    document.getElementById('distributionModal').style.display = 'none';
+    document.getElementById('distributionForm').reset();
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('distributionModal');
+    if (event.target === modal) {
+        closeDistributionModal();
+    }
+}
+
+// Form submission
+document.getElementById('distributionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    
+    const farmerName = document.getElementById('farmerName').value.trim();
+    const distPupukType = document.getElementById('distPupukType').value;
+    const distAmount = document.getElementById('distAmount').value;
+    const destination = document.getElementById('destination').value.trim();
+    
+    let isValid = true;
+    
+    // Validation: Farmer name
+    if (farmerName === '') {
+        document.getElementById('farmerNameError').textContent = '⚠️ Nama petani tidak boleh kosong';
+        isValid = false;
+    }
+    
+    // Validation: Pupuk type
+    if (distPupukType === '') {
+        document.getElementById('distPupukTypeError').textContent = '⚠️ Pilih jenis pupuk';
+        isValid = false;
+    }
+    
+    // Validation: Amount
+    if (distAmount === '' || distAmount <= 0) {
+        document.getElementById('distAmountError').textContent = '⚠️ Jumlah harus lebih dari 0';
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Success
+    alert('✓ Distribusi berhasil dibuat!');
+    closeDistributionModal();
+});
+
+// Filter functionality
+document.getElementById('filterStatus').addEventListener('change', function(e) {
+    const filterValue = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+        const statusBadge = row.querySelector('.badge');
+        if (filterValue === '' || statusBadge.textContent.toLowerCase().includes(filterValue)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});

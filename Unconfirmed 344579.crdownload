@@ -1,0 +1,86 @@
+// Check authentication
+function checkAuth() {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+    document.getElementById('userName').textContent = currentUser === 'admin' ? 'Admin User' : 'Petani User';
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+checkAuth();
+
+// Modal functions
+function openAddStockModal() {
+    document.getElementById('addStockModal').style.display = 'block';
+}
+
+function closeAddStockModal() {
+    document.getElementById('addStockModal').style.display = 'none';
+    document.getElementById('addStockForm').reset();
+    // Clear error messages
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('addStockModal');
+    if (event.target === modal) {
+        closeAddStockModal();
+    }
+}
+
+// Form submission
+document.getElementById('addStockForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    
+    const pupukType = document.getElementById('pupukType').value;
+    const stockAmount = document.getElementById('stockAmount').value;
+    const stockLocation = document.getElementById('stockLocation').value;
+    const stockPrice = document.getElementById('stockPrice').value;
+    
+    let isValid = true;
+    
+    // Validation: Check if pupuk type is selected
+    if (pupukType === '') {
+        document.getElementById('pupukTypeError').textContent = '⚠️ Pilih jenis pupuk';
+        isValid = false;
+    }
+    
+    // Validation: Check if amount is valid
+    if (stockAmount === '' || stockAmount <= 0) {
+        document.getElementById('stockAmountError').textContent = '⚠️ Jumlah harus lebih dari 0';
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Success feedback
+    alert('✓ Stok berhasil ditambahkan!');
+    closeAddStockModal();
+});
+
+// Search functionality
+document.getElementById('searchStock').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const stockCards = document.querySelectorAll('.stock-card');
+    
+    stockCards.forEach(card => {
+        const pupukName = card.querySelector('h3').textContent.toLowerCase();
+        if (pupukName.includes(searchTerm)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});

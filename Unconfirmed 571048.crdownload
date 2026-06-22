@@ -1,0 +1,85 @@
+// Check authentication
+function checkAuth() {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+    document.getElementById('userName').textContent = currentUser === 'admin' ? 'Admin User' : 'Petani User';
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+checkAuth();
+
+let selectedPupuk = '';
+let selectedPrice = 0;
+
+// Modal functions
+function openOrderModal(pupukType, price) {
+    selectedPupuk = pupukType;
+    selectedPrice = price;
+    
+    document.getElementById('orderPupukType').value = pupukType;
+    document.getElementById('orderPrice').value = 'Rp ' + price.toLocaleString('id-ID');
+    document.getElementById('orderAmount').value = '';
+    document.getElementById('orderTotal').value = 'Rp 0';
+    document.getElementById('orderModal').style.display = 'block';
+}
+
+function closeOrderModal() {
+    document.getElementById('orderModal').style.display = 'none';
+    document.getElementById('orderForm').reset();
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('orderModal');
+    if (event.target === modal) {
+        closeOrderModal();
+    }
+}
+
+// Calculate total price
+document.getElementById('orderAmount').addEventListener('input', function(e) {
+    const amount = parseFloat(e.target.value) || 0;
+    const total = amount * selectedPrice;
+    document.getElementById('orderTotal').value = 'Rp ' + total.toLocaleString('id-ID');
+});
+
+// Form submission
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    
+    const orderAmount = document.getElementById('orderAmount').value;
+    const orderAddress = document.getElementById('orderAddress').value.trim();
+    
+    let isValid = true;
+    
+    // Validation: Amount
+    if (orderAmount === '' || orderAmount <= 0) {
+        document.getElementById('orderAmountError').textContent = '⚠️ Jumlah harus lebih dari 0';
+        isValid = false;
+    }
+    
+    // Validation: Address
+    if (orderAddress === '') {
+        document.getElementById('orderAddressError').textContent = '⚠️ Alamat tidak boleh kosong';
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Success
+    const total = orderAmount * selectedPrice;
+    alert(`✓ Pesanan berhasil dibuat!\n\nRingkasan:\n- Pupuk: ${selectedPupuk}\n- Jumlah: ${orderAmount} Kg\n- Total: Rp ${total.toLocaleString('id-ID')}\n\nPesanan akan segera diproses.`);
+    closeOrderModal();
+});

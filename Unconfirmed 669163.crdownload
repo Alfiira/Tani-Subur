@@ -1,0 +1,230 @@
+// Check authentication
+function checkAuth() {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+    document.getElementById('userName').textContent = currentUser === 'admin' ? 'Admin User' : 'Petani User';
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+checkAuth();
+
+// Generate report
+function generateReport() {
+    const period = document.getElementById('reportPeriod').value;
+    alert(`📊 Generating laporan untuk periode: ${period}\n\nLaporan sedang diproses...`);
+}
+
+// Export report
+function exportReport() {
+    alert('📥 Export PDF sedang diproses...\n\nFile akan diunduh dalam beberapa saat.');
+}
+
+// Draw charts
+window.addEventListener('load', function() {
+    drawPupukTypeChart();
+    drawMonthlyTrendChart();
+    drawRevenueChart();
+    drawOrderStatusChart();
+});
+
+window.addEventListener('resize', function() {
+    drawPupukTypeChart();
+    drawMonthlyTrendChart();
+    drawRevenueChart();
+    drawOrderStatusChart();
+});
+
+function drawPupukTypeChart() {
+    const canvas = document.getElementById('pupukTypeChart');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 250;
+    
+    const data = [
+        { label: 'Urea', value: 1200, color: '#4CAF50' },
+        { label: 'NPK', value: 850, color: '#2196F3' },
+        { label: 'TSP', value: 600, color: '#FF9800' },
+        { label: 'KCL', value: 450, color: '#9C27B0' },
+        { label: 'Organik', value: 350, color: '#795548' }
+    ];
+    
+    const total = data.reduce((sum, item) => sum + item.value, 0);
+    let currentAngle = -Math.PI / 2;
+    
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = Math.min(centerX, centerY) - 40;
+    
+    // Draw pie chart
+    data.forEach(item => {
+        const sliceAngle = (item.value / total) * 2 * Math.PI;
+        
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+        ctx.lineTo(centerX, centerY);
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        
+        currentAngle += sliceAngle;
+    });
+    
+    // Draw legend
+    let legendY = 20;
+    data.forEach(item => {
+        ctx.fillStyle = item.color;
+        ctx.fillRect(10, legendY, 15, 15);
+        ctx.fillStyle = '#333';
+        ctx.font = '12px Arial';
+        ctx.fillText(`${item.label}: ${item.value} Kg`, 30, legendY + 12);
+        legendY += 25;
+    });
+}
+
+
+function drawMonthlyTrendChart() {
+    const canvas = document.getElementById('monthlyTrendChart');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 250;
+    
+    const data = [2800, 3100, 2900, 3400, 3200, 3250];
+    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
+    const maxValue = Math.max(...data);
+    
+    const padding = 40;
+    const chartWidth = canvas.width - padding * 2;
+    const chartHeight = canvas.height - padding * 2;
+    const pointSpacing = chartWidth / (data.length - 1);
+    
+    // Draw axes
+    ctx.strokeStyle = '#e0e0e0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padding, padding);
+    ctx.lineTo(padding, canvas.height - padding);
+    ctx.lineTo(canvas.width - padding, canvas.height - padding);
+    ctx.stroke();
+    
+    // Draw line
+    ctx.strokeStyle = '#4CAF50';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    data.forEach((value, index) => {
+        const x = padding + index * pointSpacing;
+        const y = canvas.height - padding - (value / maxValue) * chartHeight;
+        
+        if (index === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+        
+        // Draw points
+        ctx.fillStyle = '#4CAF50';
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        // Draw labels
+        ctx.fillStyle = '#666';
+        ctx.font = '11px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[index], x, canvas.height - padding + 20);
+        ctx.fillText(value, x, y - 10);
+    });
+    
+    ctx.strokeStyle = '#4CAF50';
+    ctx.stroke();
+}
+
+function drawRevenueChart() {
+    const canvas = document.getElementById('revenueChart');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 250;
+    
+    const data = [6500000, 7200000, 6800000, 8100000, 7900000, 8750000];
+    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
+    const maxValue = Math.max(...data);
+    const barWidth = (canvas.width - 80) / (data.length * 2);
+    const spacing = barWidth;
+    
+    data.forEach((value, index) => {
+        const barHeight = (value / maxValue) * (canvas.height - 60);
+        const x = index * (barWidth + spacing) + spacing + 20;
+        const y = canvas.height - barHeight - 40;
+        
+        ctx.fillStyle = '#2196F3';
+        ctx.fillRect(x, y, barWidth, barHeight);
+        
+        ctx.fillStyle = '#333';
+        ctx.font = '10px Arial';
+        ctx.textAlign = 'center';
+        const valueInM = (value / 1000000).toFixed(1);
+        ctx.fillText(valueInM + 'M', x + barWidth / 2, y - 5);
+        ctx.fillText(labels[index], x + barWidth / 2, canvas.height - 20);
+    });
+}
+
+function drawOrderStatusChart() {
+    const canvas = document.getElementById('orderStatusChart');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 250;
+    
+    const data = [
+        { label: 'Selesai', value: 75, color: '#4CAF50' },
+        { label: 'Proses', value: 12, color: '#FF9800' },
+        { label: 'Pending', value: 13, color: '#f44336' }
+    ];
+    
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const outerRadius = Math.min(centerX, centerY) - 50;
+    const innerRadius = outerRadius * 0.5;
+    
+    const total = data.reduce((sum, item) => sum + item.value, 0);
+    let currentAngle = -Math.PI / 2;
+    
+    // Draw donut chart
+    data.forEach(item => {
+        const sliceAngle = (item.value / total) * 2 * Math.PI;
+        
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, outerRadius, currentAngle, currentAngle + sliceAngle);
+        ctx.arc(centerX, centerY, innerRadius, currentAngle + sliceAngle, currentAngle, true);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        
+        currentAngle += sliceAngle;
+    });
+    
+    // Draw center text
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(total, centerX, centerY);
+    ctx.font = '12px Arial';
+    ctx.fillText('Total', centerX, centerY + 20);
+    
+    // Draw legend
+    let legendY = 20;
+    data.forEach(item => {
+        ctx.fillStyle = item.color;
+        ctx.fillRect(10, legendY, 15, 15);
+        ctx.fillStyle = '#333';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${item.label}: ${item.value}`, 30, legendY + 12);
+        legendY += 25;
+    });
+}

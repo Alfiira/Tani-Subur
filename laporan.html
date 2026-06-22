@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PupukTani - Laporan</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="folder/logo.jpeg" alt="Logo PupukTani" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid #556B2F;">
+            <span>PupukTani</span>
+        </div>
+        <div class="nav-user">
+            <span id="userName">Admin User</span>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <ul class="menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="stok-pupuk.html">Stok Pupuk</a></li>
+                <li><a href="distribusi.html">Distribusi</a></li>
+                <li><a href="pemesanan.html">Pemesanan</a></li>
+                <li class="active"><a href="laporan.html">Laporan</a></li>
+                <li><a href="help.html">Bantuan</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <h1>Laporan & Statistik</h1>
+            <p class="breadcrumb">Home / Laporan</p>
+            
+            <div class="filter-section">
+                <div class="form-group inline">
+                    <label for="reportPeriod">Periode:</label>
+                    <select id="reportPeriod">
+                        <option value="today">Hari Ini</option>
+                        <option value="week">Minggu Ini</option>
+                        <option value="month" selected>Bulan Ini</option>
+                        <option value="year">Tahun Ini</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="generateReport()">📊 Generate Laporan</button>
+                <button class="btn-secondary" onclick="exportReport()">📥 Export PDF</button>
+            </div>
+            
+            <!-- Summary Cards -->
+            <div class="report-summary">
+                <div class="summary-card">
+                    <h3>Total Distribusi</h3>
+                    <p class="summary-value">3,250 Kg</p>
+                    <p class="summary-detail">87 Transaksi</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Pendapatan</h3>
+                    <p class="summary-value">Rp 8.750.000</p>
+                    <p class="summary-detail">Bulan Juni 2026</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Petani Aktif</h3>
+                    <p class="summary-value">187</p>
+                    <p class="summary-detail">dari 248 petani</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Rata-rata Pesanan</h3>
+                    <p class="summary-value">37 Kg</p>
+                    <p class="summary-detail">per transaksi</p>
+                </div>
+            </div>
+            
+            <!-- Charts -->
+            <div class="chart-row">
+                <div class="chart-box">
+                    <h2>Distribusi per Jenis Pupuk</h2>
+                    <canvas id="pupukTypeChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h2>Tren Distribusi Bulanan</h2>
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-row">
+                <div class="chart-box">
+                    <h2>Perbandingan Pendapatan</h2>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h2>Status Pemesanan</h2>
+                    <canvas id="orderStatusChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Top Farmers -->
+            <div class="top-section">
+                <h2>Top 5 Petani Bulan Ini</h2>
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama Petani</th>
+                            <th>Total Pembelian</th>
+                            <th>Frekuensi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🥇 1</td>
+                            <td>Budi Santoso</td>
+                            <td>450 Kg</td>
+                            <td>12 transaksi</td>
+                        </tr>
+                        <tr>
+                            <td>🥈 2</td>
+                            <td>Siti Aminah</td>
+                            <td>380 Kg</td>
+                            <td>9 transaksi</td>
+                        </tr>
+                        <tr>
+                            <td>🥉 3</td>
+                            <td>Ahmad Yani</td>
+                            <td>320 Kg</td>
+                            <td>8 transaksi</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Dewi Lestari</td>
+                            <td>275 Kg</td>
+                            <td>7 transaksi</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Joko Widodo</td>
+                            <td>250 Kg</td>
+                            <td>6 transaksi</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="laporan.js"></script>
+</body>
+</html>

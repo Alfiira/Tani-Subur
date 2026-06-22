@@ -1,0 +1,234 @@
+// Login Form Validation and Handling
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous error messages
+    document.getElementById('usernameError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    
+    let isValid = true;
+    
+    // Validation: Check if username is empty
+    if (username === '') {
+        document.getElementById('usernameError').textContent = '⚠️ Username tidak boleh kosong';
+        isValid = false;
+    }
+    
+    // Validation: Check if password is empty
+    if (password === '') {
+        document.getElementById('passwordError').textContent = '⚠️ Password tidak boleh kosong';
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Demo authentication
+    const validUsers = {
+        'admin': 'admin123',
+        'petani': 'petani123'
+    };
+    
+    // Check custom registered users
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const registeredUser = users.find(u => u.username === username);
+    
+    // Error Handling: Invalid credentials
+    if (!validUsers[username] && !registeredUser) {
+        document.getElementById('passwordError').textContent = '❌ Username tidak ditemukan!';
+        
+        // Add shake animation
+        const loginBox = document.querySelector('.login-box');
+        loginBox.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            loginBox.style.animation = '';
+        }, 500);
+        
+        return;
+    }
+    
+    // Check password
+    const isValidPassword = (validUsers[username] && validUsers[username] === password) ||
+                           (registeredUser && registeredUser.password === password);
+    
+    if (!isValidPassword) {
+        document.getElementById('passwordError').textContent = '❌ Password salah!';
+        
+        // Add shake animation
+        const loginBox = document.querySelector('.login-box');
+        loginBox.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+            loginBox.style.animation = '';
+        }, 500);
+        
+        return;
+    }
+    
+    // Success feedback
+    const btn = e.target.querySelector('.btn-login');
+    btn.textContent = '✓ Login Berhasil!';
+    btn.style.background = '#4CAF50';
+    
+    // Store user info and redirect
+    localStorage.setItem('currentUser', username);
+    
+    setTimeout(() => {
+        window.location.href = 'dashboard.html';
+    }, 1000);
+});
+
+// Shake animation for error
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+`;
+document.head.appendChild(style);
+
+// Check if already logged in
+if (localStorage.getItem('currentUser')) {
+    window.location.href = 'dashboard.html';
+}
+
+// Modal Register Functions
+function openRegisterModal() {
+    document.getElementById('registerModal').style.display = 'block';
+}
+
+function closeRegisterModal() {
+    document.getElementById('registerModal').style.display = 'none';
+    document.getElementById('registerForm').reset();
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+}
+
+// Modal Forgot Password Functions
+function forgotPassword() {
+    document.getElementById('forgotModal').style.display = 'block';
+}
+
+function closeForgotModal() {
+    document.getElementById('forgotModal').style.display = 'none';
+    document.getElementById('forgotForm').reset();
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const registerModal = document.getElementById('registerModal');
+    const forgotModal = document.getElementById('forgotModal');
+    
+    if (event.target === registerModal) {
+        closeRegisterModal();
+    }
+    if (event.target === forgotModal) {
+        closeForgotModal();
+    }
+}
+
+// Register Form Submission
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+    
+    const name = document.getElementById('regName').value.trim();
+    const username = document.getElementById('regUsername').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+    const role = document.getElementById('regRole').value;
+    
+    let isValid = true;
+    
+    // Validation
+    if (name === '') {
+        document.getElementById('regNameError').textContent = '⚠️ Nama tidak boleh kosong';
+        isValid = false;
+    }
+    
+    if (username === '') {
+        document.getElementById('regUsernameError').textContent = '⚠️ Username tidak boleh kosong';
+        isValid = false;
+    }
+    
+    if (email === '') {
+        document.getElementById('regEmailError').textContent = '⚠️ Email tidak boleh kosong';
+        isValid = false;
+    }
+    
+    if (password === '') {
+        document.getElementById('regPasswordError').textContent = '⚠️ Password tidak boleh kosong';
+        isValid = false;
+    } else if (password.length < 6) {
+        document.getElementById('regPasswordError').textContent = '⚠️ Password minimal 6 karakter';
+        isValid = false;
+    }
+    
+    if (confirmPassword === '') {
+        document.getElementById('regConfirmPasswordError').textContent = '⚠️ Konfirmasi password tidak boleh kosong';
+        isValid = false;
+    } else if (password !== confirmPassword) {
+        document.getElementById('regConfirmPasswordError').textContent = '⚠️ Password tidak sama';
+        isValid = false;
+    }
+    
+    if (role === '') {
+        document.getElementById('regRoleError').textContent = '⚠️ Pilih role';
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Success - Save to localStorage (simulated)
+    const newUser = {
+        name: name,
+        username: username,
+        email: email,
+        password: password,
+        role: role
+    };
+    
+    // Get existing users or create new array
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    // Check if username already exists
+    if (users.some(u => u.username === username)) {
+        document.getElementById('regUsernameError').textContent = '⚠️ Username sudah digunakan';
+        return;
+    }
+    
+    // Add new user
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    alert('✓ Pendaftaran berhasil!\n\nSilakan login dengan akun Anda.');
+    closeRegisterModal();
+});
+
+// Forgot Password Form Submission
+document.getElementById('forgotForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    document.getElementById('forgotEmailError').textContent = '';
+    
+    const email = document.getElementById('forgotEmail').value.trim();
+    
+    if (email === '') {
+        document.getElementById('forgotEmailError').textContent = '⚠️ Email tidak boleh kosong';
+        return;
+    }
+    
+    // Success message
+    alert('✓ Link reset password telah dikirim ke email Anda!\n\nSilakan cek inbox atau spam folder.');
+    closeForgotModal();
+});
